@@ -34,7 +34,7 @@ export const MUSIC_VOLUME_DEFAULT = 0.4;
 export function parseVolume(raw: string | null | undefined, fallback: number): number {
   if (raw === null || raw === undefined || raw.trim() === '') return fallback;
   const v = Number(raw);
-  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : fallback;
+  return Number.isFinite(v) ? Math.max(0, v) : fallback;
 }
 
 export function readVolume(key: string, fallback: number): number {
